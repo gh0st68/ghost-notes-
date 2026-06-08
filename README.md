@@ -21,13 +21,43 @@ and pinning — everything stored locally and privately on your machine.
 - **Local & private** — data lives in a single JSON file in your user data dir;
   no cloud, no telemetry
 
-## Run
+## Install & run
+
+You'll need [Node.js](https://nodejs.org) (v18+) and npm.
 
 ```bash
-cd nota
-npm install      # first time only — downloads Electron
+# 1. Get the code
+git clone https://github.com/gh0st68/ghost-notes-.git
+cd ghost-notes-
+
+# 2. Install dependencies (first time only — downloads Electron)
+npm install
+
+# 3. Launch
 npm start
 ```
+
+### Desktop launcher (optional)
+
+To start Ghost Notes from your app menu instead of the terminal, create
+`~/.local/share/applications/ghost-notes.desktop` (adjust the paths to where you
+cloned it):
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=Ghost Notes
+Comment=A beautiful Apple Notes-style notes app
+Exec=/absolute/path/to/ghost-notes-/node_modules/electron/dist/electron /absolute/path/to/ghost-notes-
+Icon=/absolute/path/to/ghost-notes-/assets/icon.png
+Terminal=false
+Categories=Utility;TextEditor;
+StartupWMClass=ghost-notes
+```
+
+> Point `Exec` at `electron/dist/electron` (the real binary), **not** the
+> `node_modules/.bin/electron` shim — the shim needs `node` on `PATH`, which the
+> desktop environment may not provide.
 
 ## Keyboard shortcuts
 
@@ -46,8 +76,6 @@ A single JSON file:
 ```
 ~/.config/Ghost Notes/ghost-notes-db.json
 ```
-
-(Notes from earlier "Nota" builds are read forward automatically.)
 
 It's written atomically (temp file + rename), so a crash mid-save can't corrupt it.
 Back it up or sync it however you like.

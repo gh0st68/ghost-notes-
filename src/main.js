@@ -15,8 +15,6 @@ app.commandLine.appendSwitch('enable-features', 'OverlayScrollbar');
 app.commandLine.appendSwitch('class', 'ghost-notes');
 
 const DATA_FILE = path.join(app.getPath('userData'), 'ghost-notes-db.json');
-// Older builds stored data under the "Nota" name — read it forward if present.
-const LEGACY_FILES = [path.join(app.getPath('appData'), 'Nota', 'nota-db.json')];
 
 const isValidDB = (db) =>
   db && typeof db === 'object' && Array.isArray(db.notes) && Array.isArray(db.folders);
@@ -33,13 +31,12 @@ function readDBFile(file) {
 }
 
 function loadDB() {
-  // 1) Primary file.
   try {
     return readDBFile(DATA_FILE);
   } catch (err) {
     if (err && err.code !== 'ENOENT') {
       // The file exists but is corrupt — preserve it instead of silently overwriting,
-      // so the user (or we) can recover it later.
+      // so it can be recovered later.
       try {
         const backup = `${DATA_FILE}.corrupt-${Date.now()}`;
         fs.renameSync(DATA_FILE, backup);
@@ -47,16 +44,7 @@ function loadDB() {
       } catch (_) {}
     }
   }
-  // 2) Legacy file → migrate forward exactly once, then move it aside so it can
-  //    never shadow a newer primary file (and can't resurrect deleted data).
-  for (const file of LEGACY_FILES) {
-    try {
-      const db = readDBFile(file);
-      try { saveDB(db); fs.renameSync(file, `${file}.migrated`); } catch (_) {}
-      return db;
-    } catch (_) { /* try next */ }
-  }
-  // 3) First run → renderer seeds.
+  // First run (or unreadable) → renderer seeds a fresh database.
   return null;
 }
 

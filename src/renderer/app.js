@@ -1,7 +1,7 @@
 'use strict';
 
 /* ============================================================
-   Nota — renderer logic
+   Ghost Notes — renderer logic
    ============================================================ */
 
 const $  = (sel) => document.querySelector(sel);
