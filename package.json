@@ -1,0 +1,17 @@
+{
+  "name": "ghost-notes",
+  "productName": "Ghost Notes",
+  "version": "1.0.0",
+  "description": "Ghost Notes — a beautiful Apple Notes-style app for Linux",
+  "main": "src/main.js",
+  "author": "gh0st",
+  "homepage": "https://twistednet.org",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
